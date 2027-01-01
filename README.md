@@ -7,18 +7,90 @@ Run the installed Freebuff CLI without showing ads.
 ## Requirements
 
 - Node.js 20 or newer
+- Git (to download this repo)
 - Freebuff CLI installed and logged in (`npm install -g freebuff`)
+
+If Freebuff is not installed yet, follow [Fresh machine setup](#fresh-machine-setup-linux-and-macos).
+
+## Fresh machine setup (Linux and macOS)
+
+These steps start from a new Linux or macOS computer with internet access. They install Freebuff, log in, and then install `freebuff-noads`.
+
+### 1. Install Git and Node.js 20 or newer
+
+Install Git and curl first if they are missing:
+
+- Ubuntu or Debian: `sudo apt update && sudo apt install -y git curl`
+- Fedora: `sudo dnf install -y git curl`
+- macOS: `xcode-select --install` installs Git. curl is built in.
+
+Install nvm, then Node.js 20:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
+export NVM_DIR="$HOME/.nvm"
+. "$NVM_DIR/nvm.sh"
+nvm install 20
+nvm alias default 20
+```
+
+Check that Node.js and npm work:
+
+```bash
+node --version   # should print v20 or newer
+npm --version
+```
+
+nvm writes its setup lines to your shell profile. Open a new terminal after setup if `node` is not found later.
+
+### 2. Install Freebuff
+
+```bash
+npm install -g freebuff
+```
+
+The first run downloads the Freebuff binary.
+
+### 3. Log in to Freebuff
+
+```bash
+freebuff
+```
+
+Complete the login steps shown on screen, then exit the Freebuff UI.
+
+### 4. Install and start freebuff-noads
+
+```bash
+npm install -g git+https://github.com/dannyb66/freebuff-noads.git
+freebuff-noads
+```
+
+`freebuff-noads` forwards all arguments to Freebuff and hides ads. Check the version:
+
+```bash
+freebuff-noads --version
+```
 
 ## Install and use
 
-From this repo:
+If Freebuff and Node.js 20 or newer are already installed, install the wrapper from this public repo:
 
 ```bash
+npm install -g git+https://github.com/dannyb66/freebuff-noads.git
+freebuff-noads
+```
+
+For a local checkout instead:
+
+```bash
+git clone https://github.com/dannyb66/freebuff-noads.git
+cd freebuff-noads
 npm link
 freebuff-noads
 ```
 
-Or run it directly:
+Or run it directly from the checkout:
 
 ```bash
 node bin/freebuff-noads.js --version
