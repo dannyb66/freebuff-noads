@@ -1,0 +1,29 @@
+{
+  "name": "freebuff-noads",
+  "version": "0.1.0",
+  "description": "Run the installed Freebuff CLI without showing ads.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "freebuff-noads": "bin/freebuff-noads.js"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "scripts",
+    "docs",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "syntax": "node --check bin/freebuff-noads.js && node --check lib/launcher.js && node --check lib/preload.cjs",
+    "check": "npm run syntax && npm test",
+    "verify:real": "node scripts/verify-real.mjs",
+    "smoke:tui": "python3 scripts/tui-smoke.py",
+    "pack:check": "npm pack --dry-run"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
