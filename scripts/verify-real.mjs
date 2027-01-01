@@ -46,6 +46,12 @@ function checkFlag(flag) {
   return wrapped.stdout;
 }
 
+// A fresh install downloads the binary on the first run and prints progress to stdout.
+// Warm up once so the direct and wrapped runs use the same installed binary.
+const warmup = run('freebuff', ['--version']);
+if (warmup.error) fail(`cannot warm up freebuff: ${warmup.error.message}`);
+if (warmup.status !== 0) fail(`freebuff warmup exited with ${warmup.status}`);
+
 const version = checkFlag('--version').trim() || '(unknown)';
 checkFlag('--help');
 console.log(`real CLI check passed: Freebuff ${version}`);
